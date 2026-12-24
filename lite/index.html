@@ -598,6 +598,122 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
   .hl>span{transform:none}.script{clip-path:none}
 }
 </style>
+<style data-polish>
+/* === black basalt: real stone surface, no glow, no metal type === */
+:root{--dim:#A49E93;--muted:#ADA79C;--faint:#4A463F;--line:rgba(234,223,198,.15);--line2:rgba(234,223,198,.3);--bg:#080807;
+  --stone:url(../media/tx-stone.webp) 0 0/256px;--v:linear-gradient(rgba(14,14,13,.55) 0 0);--e:cubic-bezier(.22,1,.36,1)}
+body{background:linear-gradient(rgba(8,8,7,.6) 0 0),var(--stone),var(--bg)}
+body::before,body::after{display:none}
+.card,.demo,.note,.err,.fl-br,.flip .fc,.tagbox,.sign,.bd-row,.fx,.um,.fs-c,.slots{background:var(--v),var(--stone),#161614}
+.card::before,.morph .glow,.btn::after{display:none}
+header.top{background:linear-gradient(rgba(8,8,7,.6) 0 0),var(--stone),var(--bg)}
+.mnav{background:var(--bg)}.mnav a{font-size:40px}
+.script{text-shadow:none}
+.float,.float.b{animation:none}
+.bignum{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#1F1E1B;opacity:1}
+.qres .score{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--cream)}
+.sec{padding:64px 0 56px}
+
+/* sizes for a phone in the hand */
+.label{font-size:15px;margin-bottom:18px}
+.lead{font-size:17px;color:#CFCAC0}
+.stat span{font-size:14px;color:var(--dim)}.stat{min-width:0;flex:1}
+.chip{height:44px;font-size:16px;background:#22211E;border-color:var(--faint);color:var(--text)}
+.tagbox .muted{font-size:15px;color:var(--dim)}.sign p{font-size:16px;color:var(--dim)}
+.row .no{font-size:14px;color:var(--dim)}.row h4{font-size:22px}.row p{font-size:16px;color:var(--dim);margin-left:0}
+.row{grid-template-columns:30px 1fr;transition:transform .2s var(--e)}.row:active{transform:scale(.985)}
+.ex .r{font-size:16px;color:var(--dim)}.ex .d{font-size:18px}
+.say{width:46px;height:46px;background:#22211E;border-color:var(--faint);color:var(--text)}.say svg{width:19px;height:19px}
+.card p,.err p,.cap,.note p,.bstat,.qexp{font-size:16px;color:#C6C1B7}.err p{margin-left:30px}
+.card .num,.err .num{display:none}
+.card .arr{display:none}
+.demo-top,.qhead{font-size:15px;color:var(--dim)}.demo-top .stepno{color:var(--text)}
+.fx-lbl,.fx-lbl span,.bd-k span,.sl-h span,.sl-cap span{font-size:14px!important;color:var(--dim)!important}
+.flip{height:148px}.flip .w{font-size:33px}.flip .t{font-size:15.5px;color:var(--dim)}.flip .back .t{color:var(--text)}.flip .hint{font-size:17px;color:var(--dim)}
+.flip .fc.back{background:var(--stone),#3A352B;border-color:var(--cream)}
+.tab{min-height:48px;font-size:16px;background:#22211E;border-color:var(--faint);color:var(--text)}
+.tr,.qhint{font-size:16px;color:var(--dim)}
+.legend,.schema .sr,.schema .arrow{font-size:14.5px;color:var(--dim)}
+.schema .sr .tok{height:38px;font-size:15px}
+.fs-t{font-size:14px;letter-spacing:.02em;text-transform:none;color:var(--dim)}.fs-m{font-size:14.5px;color:var(--dim)}
+.chart text{fill:var(--dim);font-size:14px}.chart .gr{stroke:#3A3730}.chart .ax{stroke:#7B756A}.chart .pt.big{filter:none}
+.kc{height:46px;background:#22211E;border-color:var(--faint)}.kc i,.kc b{font-size:17px}.kc i{color:var(--dim)}
+.story p{color:#DAD5CB}
+.tok{background:#24231F;border-color:#4C483F}
+.tok.v{background:#F4F1EA;border-color:#F4F1EA}
+.pool .tok,.ans .tok{height:50px;font-size:18px}
+.pool .tok:active,.tab:active,.cbtn:active,.opt:active,.say:active{transform:scale(.95)}
+.ans{border-color:#6A6458;background:#0D0D0C}.ans:empty::before{color:var(--dim);font-size:16px}
+.ans.ok{box-shadow:none}
+.opt{min-height:58px;background:#1D1C19;border-color:var(--faint)}
+.qexp{border-left:0;background:#24221D}
+.cbtn{width:50px;height:50px}.bars i{background:#4A463F;height:4px}.bars i::after{background:var(--cream)}
+.range::-webkit-slider-thumb{width:32px;height:32px;margin-top:-14px;box-shadow:none;background:var(--cream)}.range{height:46px}
+.range::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--cream) var(--p,0%),#4A463F var(--p,0%))}
+#climber circle:first-child{opacity:.18}
+.ps{font-size:17px}
+footer span{font-size:14px;color:var(--dim)}
+.tk-track span.o{-webkit-text-stroke-color:#8A8478}
+
+/* note: chiselled corner in place of the side stripe */
+.note{border-color:rgba(234,223,198,.38);padding:22px 20px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+.note::before{left:auto;right:-1px;top:-1px;bottom:auto;width:37px;height:38px;background:var(--cream);clip-path:polygon(0 0,100% 100%,0 100%)}
+.note .nt{font-size:15px;letter-spacing:.01em;text-transform:none;font-weight:600}
+.btn{clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:transform .2s var(--e),background .2s}
+.btn:hover{box-shadow:none;background:var(--cream)}.btn.ghost{background:#2B2924;border:0}.btn.ghost:hover{background:#3A372F}
+.btn:active{transform:scale(.97)}
+
+/* photo with a broken edge */
+.ph{margin:0 0 18px;overflow:hidden}
+.chip-e{clip-path:polygon(0 7%,9% 1%,31% 4%,58% 0,86% 3%,100% 0,99% 38%,100% 71%,97% 97%,71% 100%,44% 96%,17% 100%,1% 95%,2% 52%)}
+.ph img{display:block;width:100%;height:114%;object-fit:cover;margin-top:-4%}
+#t2 .ph{height:236px;margin:30px 0 0}.ph.s{height:190px}
+
+/* === first screen: two stones on a slab, equal = wie, heavier = als === */
+.hero{padding:14px 0 48px}
+.hero .rock{display:none}
+.hero-grid{gap:44px}
+.hero .label{margin-bottom:14px}
+.hero .reveal{display:grid}
+.hero .lead{margin-top:14px;font-size:16.5px;line-height:1.45}
+.hero .cta-row{margin-top:14px}.hero .cta-row .btn{flex:1 1 100%}
+.hero .stats{order:5;margin-top:34px;gap:18px}
+.bal{--w:min(100%,420px);position:relative;width:var(--w);height:clamp(214px,calc(100svh - 560px),300px);margin:0 auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bm{position:absolute;left:0;right:0;bottom:92px;height:18px;transform-origin:50% 100%;transform:rotate(8deg)}
+.slab{position:absolute;inset:0;background:var(--stone),#8D877B;clip-path:polygon(0 12%,3% 0,34% 6%,66% 0,97% 4%,100% 22%,99% 100%,70% 94%,40% 100%,1% 92%)}
+.slab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:rgba(0,0,0,.42)}
+.ful{position:absolute;left:50%;bottom:44px;width:78px;height:50px;margin-left:-39px;background:var(--stone),#5F5A50;clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
+.ful::after{content:"";position:absolute;inset:0 0 0 52%;background:rgba(0,0,0,.4)}
+.bal::after{content:"";position:absolute;left:0;right:0;bottom:42px;height:2px;background:var(--faint)}
+.st{position:absolute;bottom:15px;height:auto;transform-origin:50% 100%}
+.st.l{left:3%;width:27%}.st.r{right:2%;width:43%}
+.bw{position:absolute;left:0;right:0;bottom:0;height:36px;overflow:hidden;text-align:center;font-style:italic;font-weight:500;font-size:28px;line-height:36px;letter-spacing:-.04em;color:#fff}
+.bw b{position:absolute;inset:0;font-weight:500}.bw b:first-child{visibility:hidden}.bw em{color:var(--cream);font-style:italic}
+.gs-on .bw b{visibility:visible}
+.sign .script{font-size:50px}
+
+@media (min-width:768px){
+  .sec{padding:104px 0 96px}
+  .hero{padding:44px 0 80px}
+  .hero-grid{grid-template-columns:1fr;gap:56px}
+  .hero-grid>div:last-child{grid-template-columns:1fr 1.4fr;gap:16px!important}
+  .hero .reveal{grid-template-columns:1.1fr 1fr;column-gap:40px;grid-template-rows:auto auto auto 1fr}
+  .hero .reveal>*{grid-column:1}
+  .hero .h1{font-size:clamp(60px,7.6vw,104px)}
+  .hero .bal{grid-column:2;grid-row:1/5;--w:100%;height:100%;min-height:430px;align-self:end}
+  .hero .stats{order:0;margin-top:26px}.stat{flex:0 0 auto;min-width:104px}.hero .cta-row{margin-top:30px;grid-row:4;align-self:start}.hero .cta-row .btn{flex:0 0 280px}
+  .bw{font-size:46px;height:58px;line-height:56px}.ful{bottom:66px;height:84px;width:130px;margin-left:-65px}.bm{bottom:148px;height:28px}.bal::after{bottom:64px}.st{bottom:24px}
+  #t2 .ph{height:420px;margin-top:44px}.ph.s{height:300px}
+  .row{grid-template-columns:80px 1fr 1fr}
+  .opts{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .kc i{display:none}
+  .bw b:first-child{visibility:hidden}
+}
+.final .wrap{position:relative;z-index:1}.final .rock.r3{z-index:0;opacity:.5;width:min(62vw,460px);right:-24vw;bottom:-34px}
+@media (min-width:768px){.final .rock.r3{right:2vw;bottom:40px;opacity:.9}}
+</style>
 </head>
 <body>
 
@@ -654,6 +770,7 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
           <span class="hl indent" style="--d:.12s"><span>в немецком</span></span>
         </h1>
         <p class="lead" data-r style="--d:.15s">Als, wie, so&nbsp;…&nbsp;wie, je&nbsp;…&nbsp;desto, als&nbsp;ob. <b>Пять конструкций. Пятнадцать минут.</b> Весы, лестницы и слова, которые двигаются. Без воды.</p>
+        <div class="bal" id="bal" aria-hidden="true"><div class="bm"><img class="st l" src="../media/st-l.webp" width="300" height="140" alt=""><img class="st r" src="../media/st-r.webp" width="420" height="195" alt=""><i class="slab"></i></div><i class="ful"></i><div class="bw"><b>so groß <em>wie</em></b><b>größer <em>als</em></b></div></div>
         <div class="stats" data-r style="--d:.2s">
           <div class="stat"><b data-count="5">0</b><span>конструкций</span></div>
           <div class="stat"><b data-count="15">0</b><span>минут на разбор</span></div>
@@ -823,6 +940,7 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
         </div>
       </div>
     </div>
+    <figure class="ph chip-e"><img src="../media/waage.webp" width="760" height="500" loading="lazy" decoding="async" alt="" aria-hidden="true"></figure>
     <div class="vcards" data-stagger>
       <div class="card"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M9 7h8v8"/></svg><h4>genauso … wie</h4><p>Ровно такой же. Без вариантов.</p><span class="de">Mein Chef ist genauso müde wie ich.</span><span class="num">01</span></div>
       <div class="card"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M9 7h8v8"/></svg><h4>nicht so … wie</h4><p>Не дотягивает. Вежливо.</p><span class="de">Leipzig ist nicht so teuer wie München.</span><span class="num">02</span></div>
@@ -892,6 +1010,7 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
     <div class="reveal"><h2 class="h2"><span class="script">Чем больше,</span><span class="hl"><span>тем лучше</span></span></h2></div>
     <div class="split">
       <div class="txt" data-stagger>
+        <figure class="ph chip-e s"><img src="../media/treppe.webp" width="760" height="428" loading="lazy" decoding="async" alt="" aria-hidden="true"></figure>
         <p>Je … desto — это «чем …, тем …».</p>
         <p>Первая половина — придаточное. <b>Глагол в конце.</b></p>
         <p>Вторая — главное. Desto, потом сравнительная степень, и <b>сразу глагол</b>.</p>
@@ -1078,5 +1197,39 @@ footer .fl{display:flex;gap:18px;flex-wrap:wrap}
 <script defer src="../vendor/ScrollTrigger.min.js"></script>
 <script defer src="../vendor/SplitText.min.js"></script>
 <script defer src="../app.js"></script>
+<script data-polish>
+(function(){
+  function run(){
+    var g = window.gsap, bal = document.getElementById('bal');
+    if(!g || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    g.registerPlugin(ScrollTrigger);
+    var $ = function(s){ return bal.querySelector(s); };
+    if(bal){
+      bal.classList.add('gs-on');
+      var bm = $('.bm'), L = $('.st.l'), R = $('.st.r'), w = bal.querySelectorAll('.bw b'), tl = g.timeline({repeat:3, repeatDelay:1.6});
+      /* equal stones: level slab and "wie". A heavier one lands: the slab tips and the word becomes "als" */
+      g.set(w[1], {yPercent:110}); g.set(bm, {rotation:0}); g.set(R, {scale:.63});
+      tl.fromTo([L, R], {y:-230, rotation:function(i){ return i ? 26 : -20; }}, {y:0, rotation:0, duration:.62, ease:'power2.in', stagger:.12}, 0)
+        .fromTo(bm, {y:0}, {keyframes:{y:[0, 7, 0]}, duration:.3}, .66)
+        .fromTo(w[0], {yPercent:110}, {yPercent:0, duration:.5, ease:'power3.out'}, .75)
+        .to(R, {y:-150, rotation:-14, duration:.55, ease:'power2.out'}, 2.5)
+        .to(bm, {rotation:-7, duration:.7, ease:'power2.inOut'}, 2.5)
+        .to(R, {scale:1, duration:.4, ease:'power2.inOut'}, 2.95)
+        .to(R, {y:0, rotation:0, duration:.42, ease:'power2.in'}, 3.3)
+        .to(bm, {rotation:8, duration:1.7, ease:'elastic.out(1.1,.38)'}, 3.7)
+        .to(L, {keyframes:{y:[0, -34, 0], rotation:[0, -9, 0]}, duration:.6, ease:'power1.inOut'}, 3.74)
+        .to(w[0], {yPercent:-110, duration:.35, ease:'power2.in'}, 3.55)
+        .to(w[1], {yPercent:0, duration:.5, ease:'back.out(1.8)'}, 3.85)
+        .to({}, {duration:1.4});
+      bal.addEventListener('click', function(){ tl.repeat(0).restart(); });
+      ScrollTrigger.create({trigger:bal, start:'top bottom', end:'bottom top', onToggle:function(s){ s.isActive ? tl.resume() : tl.pause(); }});
+      g.to('.hero .h1', {xPercent:-5, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+    }
+    g.utils.toArray('.ph img').forEach(function(im){ g.fromTo(im, {yPercent:-9}, {yPercent:3, ease:'none', scrollTrigger:{trigger:im, start:'top bottom', end:'bottom top', scrub:true}}); });
+    g.utils.toArray('.ph').forEach(function(p){ g.from(p, {scale:.9, rotation:-1.6, duration:.9, ease:'power3.out', scrollTrigger:{trigger:p, start:'top 88%', once:true}}); });
+  }
+  if(document.readyState === 'complete') run(); else window.addEventListener('load', run);
+})();
+</script>
 </body>
 </html>
