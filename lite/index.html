@@ -11,9 +11,7 @@
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="../media/favicon.png">
 <link rel="apple-touch-icon" href="../media/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,300;1,500;1,600&display=swap" rel="stylesheet">
+<link href="../assets/fonts/fonts.css" rel="stylesheet">
 <style>
 :root{
   --bg:#050505; --bg2:#0a0a0a; --panel:#0e0e0e; --panel2:#141414;
@@ -713,6 +711,24 @@ footer span{font-size:14px;color:var(--dim)}
 }
 .final .wrap{position:relative;z-index:1}.final .rock.r3{z-index:0;opacity:.5;width:min(62vw,460px);right:-24vw;bottom:-34px}
 @media (min-width:768px){.final .rock.r3{right:2vw;bottom:40px;opacity:.9}}
+/* ==== edges ==== */
+/* whole letters: room for tails under the mask, whole section numbers */
+.hl{padding-bottom:.24em;margin-bottom:-.24em}
+.bignum{right:max(16px,calc((100vw - 1136px)/2));padding-right:.12em;top:84px;font-size:clamp(108px,32vw,150px)}
+.label{margin-bottom:26px}
+.fl-br b,.fl-br em{overflow-wrap:anywhere}
+@media (min-width:768px){
+  .label{margin-bottom:38px}
+  .bignum{top:112px;font-size:clamp(220px,27vw,300px)}
+}
+@media (min-width:1000px){.flow{max-width:none}}
+@media (prefers-reduced-motion:reduce){.slots .s{opacity:1;transform:none}.sl-arrow>path{stroke-dashoffset:0}}
+.hl{padding-top:.16em;margin-top:-.16em}
+@media (max-width:767px){.final .rock.r3{display:none}}
+.hl{padding-left:.1em;margin-left:-.1em}
+.hl+.hl{margin-top:-.4em}.script+.hl{margin-top:-.35em}
+@media (min-width:768px){.hero .label{margin-bottom:34px}}
+/* ==== edges end ==== */
 </style>
 </head>
 <body>
@@ -1223,7 +1239,7 @@ footer span{font-size:14px;color:var(--dim)}
         .to({}, {duration:1.4});
       bal.addEventListener('click', function(){ tl.repeat(0).restart(); });
       ScrollTrigger.create({trigger:bal, start:'top bottom', end:'bottom top', onToggle:function(s){ s.isActive ? tl.resume() : tl.pause(); }});
-      g.to('.hero .h1', {xPercent:-5, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+      g.to('.hero .h1', {xPercent:innerWidth < 768 ? 0 : -3, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
     }
     g.utils.toArray('.ph img').forEach(function(im){ g.fromTo(im, {yPercent:-9}, {yPercent:3, ease:'none', scrollTrigger:{trigger:im, start:'top bottom', end:'bottom top', scrub:true}}); });
     g.utils.toArray('.ph').forEach(function(p){ g.from(p, {scale:.9, rotation:-1.6, duration:.9, ease:'power3.out', scrollTrigger:{trigger:p, start:'top 88%', once:true}}); });
